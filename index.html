@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base بالعربي — أخبار ومشاريع ودليل البداية</title>
+<meta name="description" content="صفحة عربية بتجمع آخر أخبار Base الرسمية، وأهم المشاريع على الشبكة، وخطوات أول محفظة وأول معاملة.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0b0f" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230052FF'/%3E%3Ctext x='32' y='45' font-family='Arial,Helvetica,sans-serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3EB%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#ffffff;
+    --bg-soft:#f7f9fd;
+    --surface:#ffffff;
+    --surface-2:#fbfcfe;
+    --border:#e4e8f0;
+    --border-strong:#cfd6e4;
+    --ink:#0b0d12;
+    --ink-2:#333b49;
+    --muted:#667085;
+    --accent:#0052ff;
+    --accent-ink:#0043d1;
+    --accent-soft:#eef3ff;
+    --ring:rgba(0,82,255,.28);
+    --accent-btn:#0052ff;
+    --accent-btn-hover:#0043d1;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 10px 26px rgba(16,24,40,.06);
+    --shadow-hover:0 2px 4px rgba(16,24,40,.06), 0 16px 36px rgba(16,24,40,.10);
+    --radius:18px;
+    --radius-sm:12px;
+    --maxw:1080px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0a0b0f;
+      --bg-soft:#0e1016;
+      --surface:#12141b;
+      --surface-2:#151822;
+      --border:#242833;
+      --border-strong:#333846;
+      --ink:#f3f5f9;
+      --ink-2:#c7cedb;
+      --muted:#8b93a3;
+      --accent:#5b83ff;
+      --accent-ink:#8ba5ff;
+      --accent-soft:#161d31;
+      --ring:rgba(91,131,255,.35);
+      --accent-btn:#2f5bff;
+      --accent-btn-hover:#1f49e8;
+      --shadow:0 1px 2px rgba(0,0,0,.5), 0 12px 30px rgba(0,0,0,.35);
+      --shadow-hover:0 2px 6px rgba(0,0,0,.5), 0 20px 44px rgba(0,0,0,.45);
+    }
+  }
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0a0b0f;--bg-soft:#0e1016;--surface:#12141b;--surface-2:#151822;
+    --border:#242833;--border-strong:#333846;--ink:#f3f5f9;--ink-2:#c7cedb;--muted:#8b93a3;
+    --accent:#5b83ff;--accent-ink:#8ba5ff;--accent-soft:#161d31;--ring:rgba(91,131,255,.35);
+    --accent-btn:#2f5bff;--accent-btn-hover:#1f49e8;
+    --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 30px rgba(0,0,0,.35);
+    --shadow-hover:0 2px 6px rgba(0,0,0,.5),0 20px 44px rgba(0,0,0,.45);
+  }
+  [data-theme="light"]{color-scheme:light}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Noto Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:var(--accent-ink);text-decoration:none}
+  a:hover{text-decoration:underline}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:saturate(180%) blur(12px);
+    -webkit-backdrop-filter:saturate(180%) blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:66px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--ink);letter-spacing:-.2px}
+  .brand:hover{text-decoration:none}
+  .brand .mark{width:26px;height:26px;border-radius:8px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700;line-height:1}
+  .nav{display:flex;gap:22px;flex-wrap:wrap;font-size:15px}
+  .nav a{color:var(--muted);font-weight:500}
+  .nav a:hover{color:var(--accent-ink);text-decoration:none}
+  .theme-toggle{width:38px;height:38px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--muted);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto}
+  .theme-toggle:hover{color:var(--accent-ink);border-color:var(--accent)}
+  .theme-toggle svg{width:18px;height:18px}
+  .icon-moon{display:block}
+  .icon-sun{display:none}
+  [data-theme="dark"] .icon-sun{display:block}
+  [data-theme="dark"] .icon-moon{display:none}
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]) .icon-sun{display:block}
+    :root:not([data-theme="light"]) .icon-moon{display:none}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    padding:78px 0 64px;
+    border-bottom:1px solid var(--border);
+    background:
+      radial-gradient(900px 380px at 85% -10%, var(--accent-soft) 0%, transparent 70%),
+      var(--bg);
+    overflow:hidden;
+  }
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--border);padding:5px 12px;border-radius:999px;margin-bottom:20px}
+  .eyebrow .pip{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .hero h1{margin:0 0 16px;font-size:clamp(34px,5.4vw,54px);line-height:1.28;letter-spacing:-1px;font-weight:700}
+  .hero h1 .accent{color:var(--accent)}
+  .hero .lead{margin:0 0 30px;color:var(--ink-2);font-size:clamp(17px,2.1vw,20px);max-width:640px}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:var(--radius-sm);font-weight:600;font-size:16px;border:1px solid transparent;transition:transform .15s ease, background .15s ease, border-color .15s ease}
+  .btn:hover{text-decoration:none}
+  .btn-primary{background:var(--accent-btn);color:#fff;box-shadow:0 6px 18px rgba(0,82,255,.25)}
+  .btn-primary:hover{background:var(--accent-btn-hover);transform:translateY(-1px)}
+  .btn-ghost{background:var(--surface);border-color:var(--border-strong);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent-ink)}
+  .hero .facts{display:flex;gap:26px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid var(--border);color:var(--muted);font-size:14px}
+  .hero .facts b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+  .hero-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:44px;align-items:center}
+  .hero-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+  .hero-card-label{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--accent-ink);margin-bottom:12px}
+  .hero-card-label .pip{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .hero-card .mini{display:flex;flex-direction:column;gap:12px;margin:0 0 16px}
+  .hero-card .mini .item{display:block;color:var(--ink);font-size:15px;font-weight:600;line-height:1.6}
+  .hero-card .mini .item:hover{color:var(--accent-ink);text-decoration:none}
+  .hero-card .mini .item span{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:3px}
+  .hero-card .mini .item + .item{border-top:1px solid var(--border);padding-top:12px}
+  .hero-card .all{font-size:14px;font-weight:600}
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;gap:26px}
+    .hero-card{padding:20px}
+  }
+
+  /* ---------- sections ---------- */
+  .section{padding:64px 0;scroll-margin-top:84px}
+  .section-soft{background:var(--bg-soft);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+  .sec-head{margin-bottom:30px;max-width:640px}
+  .sec-head .kicker{font-size:13px;font-weight:600;color:var(--accent-ink);letter-spacing:.2px;margin:0 0 8px}
+  .sec-head h2{margin:0 0 8px;font-size:clamp(24px,3.2vw,30px);line-height:1.45;letter-spacing:-.4px}
+  .sec-head p{margin:0;color:var(--muted);font-size:16px}
+
+  /* ---------- news ---------- */
+  .news{display:grid;gap:14px}
+  .card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:24px 26px 20px;
+    transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .card:hover{border-color:var(--border-strong);box-shadow:var(--shadow-hover);transform:translateY(-1px)}
+  .card .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{background:var(--accent-soft);color:var(--accent-ink);border-radius:999px;padding:3px 11px;font-weight:600;font-size:13px;border:1px solid var(--border)}
+  .card h3{margin:0 0 8px;font-size:20px;line-height:1.6;letter-spacing:-.2px}
+  .card p{margin:0 0 16px;color:var(--ink-2);font-size:16px}
+  .card .src{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+  .card .src .label{white-space:nowrap}
+  .card .src a{font-weight:600;overflow-wrap:anywhere;max-width:100%}
+  .card .src .arrow{margin-inline-start:4px}
+  .arrow{font-size:13px}
+  .more{margin-top:20px;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--accent-ink);border:1px solid var(--border);background:var(--surface);padding:10px 18px;border-radius:var(--radius-sm)}
+  .more:hover{border-color:var(--accent);text-decoration:none}
+
+  /* ---------- start here ---------- */
+  .start-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+  .start-card{
+    display:flex;flex-direction:column;gap:6px;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px;color:var(--ink);transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .start-card:hover{border-color:var(--accent);box-shadow:var(--shadow);text-decoration:none;transform:translateY(-1px)}
+  .start-card .num{width:32px;height:32px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-bottom:6px}
+  .start-card strong{font-size:18px;letter-spacing:-.2px}
+  .start-card span{color:var(--muted);font-size:15px;line-height:1.75}
+  .start-card .go{margin-top:10px;font-size:14px;font-weight:600;color:var(--accent-ink)}
+
+  /* ---------- projects ---------- */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .proj{
+    display:flex;flex-direction:column;gap:6px;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:22px 24px;color:var(--ink);transition:border-color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .proj:hover{border-color:var(--accent);box-shadow:var(--shadow);text-decoration:none;transform:translateY(-1px)}
+  .proj .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .proj b{font-size:18px;letter-spacing:-.2px}
+  .proj .tag{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .proj p{margin:4px 0 0;color:var(--muted);font-size:15px}
+
+  /* ---------- community ---------- */
+  .panel{
+    background:var(--surface);border:1px solid var(--border);border-radius:24px;
+    padding:36px;box-shadow:var(--shadow);
+  }
+  .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:24px}
+  .links a{
+    display:flex;flex-direction:column;gap:3px;
+    border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px 20px;
+    background:var(--surface-2);color:var(--ink);transition:border-color .15s ease, transform .15s ease;
+  }
+  .links a:hover{border-color:var(--accent);text-decoration:none;transform:translateY(-1px)}
+  .links b{font-size:16px;font-weight:600}
+  .links span{color:var(--muted);font-size:14px}
+
+  /* ---------- footer ---------- */
+  footer{padding:12px 0 54px;color:var(--muted);font-size:14px}
+  .disclaimer{
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius-sm);
+    padding:16px 20px;margin-bottom:18px;color:var(--ink-2);font-size:15px;
+  }
+  .disclaimer strong{color:var(--ink)}
+  footer p{margin:6px 0}
+
+  [hidden]{display:none!important}
+  .tools{display:flex;align-items:center;gap:8px}
+  .lang-toggle{height:38px;min-width:46px;padding:0 12px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font:inherit;font-size:13px;font-weight:600;letter-spacing:.4px;cursor:pointer}
+  .lang-toggle:hover{color:var(--accent-ink);border-color:var(--accent)}
+  @media (max-width:640px){
+    body{font-size:16px}
+    .site-header .wrap{gap:6px;min-height:0;padding-top:8px;padding-bottom:8px;justify-content:space-between;flex-wrap:wrap}
+    .brand{font-size:18px;order:1}
+    .tools{order:2;margin-inline-start:auto}
+    .nav{order:3}
+    .nav{gap:14px;font-size:13.5px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;justify-content:center;padding-bottom:2px;scrollbar-width:none}
+    .nav::-webkit-scrollbar{display:none}
+    .section{scroll-margin-top:104px}
+    .wrap{padding:0 18px}
+    .hero{padding:52px 0 44px}
+    .hero .lead{font-size:17px}
+    .section{padding:46px 0}
+    .card{padding:20px 20px 16px}
+    .card h3{font-size:18px}
+    .panel{padding:24px 20px;border-radius:20px}
+    .nav{gap:16px;font-size:14px}
+    .hero .facts{gap:18px}
+    .btn{padding:11px 16px;font-size:14.5px}
+    .actions{gap:10px}
+  }
+</style>
+</head>
+<body>
+
+<div id="page-ar" dir="rtl" lang="ar">
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">B</span>Base بالعربي</a>
+    <nav class="nav" aria-label="أقسام الصفحة">
+      <a href="#news">الأخبار</a>
+      <a href="#start">ابدأ من هنا</a>
+      <a href="#projects">المشاريع</a>
+      <a href="#community">المجتمع</a>
+    </nav>
+    <div class="tools"><button class="lang-toggle" type="button" aria-label="Switch to English">EN</button><button class="theme-toggle" id="theme-toggle" type="button" aria-label="تبديل الوضع الليلي">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+    </button></div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pip"></span>محتوى عربي · شبكة Base</span>
+          <h1>Base <span class="accent">بالعربي</span></h1>
+          <p class="lead">صفحة عربية بتجمع آخر أخبار Base الرسمية، وأهم المشاريع اللي على الشبكة، وخطوات أول محفظة وأول معاملة — كل خبر بتاريخه ولينك مصدره.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#start">ابدأ من الصفر <span class="arrow">←</span></a>
+            <a class="btn btn-ghost" href="#news">آخر الأخبار</a>
+          </div>
+          <div class="facts">
+            <div><b>مصادر رسمية</b>مدونة Base الرسمية</div>
+            <div><b>شرح مبسّط</b>من غير تعقيد</div>
+            <div><b>محتوى تعليمي</b>مش نصيحة استثمارية</div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <span class="hero-card-label"><span class="pip"></span>آخر الأخبار</span>
+          <div class="mini">
+            <a class="item" href="https://www.base.org/customers/efra" target="_blank" rel="noopener">
+              Efra بتدعم أسواق تعمل على مدار الساعة على Base
+              <span>23 ديسمبر 2026</span>
+            </a>
+            <a class="item" href="https://www.base.org/customers/steakhouse-financial" target="_blank" rel="noopener">
+              Steakhouse Financial بتنظّم الإقراض على Base
+              <span>21 ديسمبر 2026</span>
+            </a>
+            <a class="item" href="https://www.base.org/blog/ai-security-flywheel" target="_blank" rel="noopener">
+              أمان البرمجيات والذكاء الاصطناعي عند Base
+              <span>18 ديسمبر 2026</span>
+            </a>
+          </div>
+          <a class="all" href="#news">شوف كل الأخبار ←</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">آخر التحديثات</p>
+        <h2>آخر أخبار Base</h2>
+        <p>منشورة على مدونة Base الرسمية — <span class="ltr">base.org/blog</span></p>
+      </div>
+
+      <div class="news">
+
+        <article class="card">
+          <div class="row"><span class="chip">23 ديسمبر 2026</span></div>
+          <h3>Efra بتدعم أسواق تعمل على مدار الساعة على Base</h3>
+          <p>Efra شركة بتشتغل صانع سوق للكريبتو، وبتدعم أسواق شغالة طول اليوم على Base، ومنها الأسهم المرمّزة. المقال بيشرح إزاي بتغطي السيولة على الشبكة.</p>
+          <div class="src"><span class="label">المصدر</span><a href="https://www.base.org/customers/efra" target="_blank" rel="noopener"><span class="ltr">base.org/customers/efra</span><span class="arrow">↗</span></a></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><span class="chip">21 ديسمبر 2026</span></div>
+          <h3>Steakhouse Financial بتنظّم الإقراض على Base</h3>
+          <p>Steakhouse Financial بتصمّم وتدير خزائن إقراض بالعملات المستقرة على بروتوكولات مفتوحة، ومش بتحتفظ بالفلوس نفسها. المقال بيشرح طريقة شغلها على Base.</p>
+          <div class="src"><span class="label">المصدر</span><a href="https://www.base.org/customers/steakhouse-financial" target="_blank" rel="noopener"><span class="ltr">base.org/customers/steakhouse-financial</span><span class="arrow">↗</span></a></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><span class="chip">18 ديسمبر 2026</span></div>
+          <h3>أمان البرمجيات والذكاء الاصطناعي عند Base</h3>
+          <p>Base كتبت عن إزاي الذكاء الاصطناعي بيغيّر سرعة تأمين البرمجيات، وإيه اللي بيتغير في طريقة مراجعة الكود وحمايته.</p>
+          <div class="src"><span class="label">المصدر</span><a href="https://www.base.org/blog/ai-security-flywheel" target="_blank" rel="noopener"><span class="ltr">base.org/blog/ai-security-flywheel</span><span class="arrow">↗</span></a></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><span class="chip">17 ديسمبر 2026</span></div>
+          <h3>فريق عمل للتوقيعات بعد الكمّي</h3>
+          <p>Base بتعمل فريق عمل للتوقيعات بعد الكمّي مع 33 عضو مؤسس من محافظ ومنصات وبروتوكولات DeFi وشركات بنية تحتية، عشان تجهّز الشبكة لحسابات مقاومة للكمبيوتر الكمّي في 2027.</p>
+          <div class="src"><span class="label">المصدر</span><a href="https://www.base.org/blog/post-quantum-working-group" target="_blank" rel="noopener"><span class="ltr">base.org/blog/post-quantum-working-group</span><span class="arrow">↗</span></a></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><span class="chip">17 ديسمبر 2026</span></div>
+          <h3>إيه اللي اتبني على Base في 2026</h3>
+          <p>مراجعة من Base لكل التحديثات اللي نزلت من مايو لنوفمبر، وكل تحديث كان بيخلّي الشبكة أأمن أو أسرع أو أقدر، وإزاي تبدأ تبني عليها.</p>
+          <div class="src"><span class="label">المصدر</span><a href="https://www.base.org/chain" target="_blank" rel="noopener"><span class="ltr">base.org/chain</span><span class="arrow">↗</span></a></div>
+        </article>
+
+      </div>
+      <a class="more" href="https://www.base.org/blog" target="_blank" rel="noopener">كل أخبار Base على المدونة الرسمية <span class="arrow">↗</span></a>
+    </div>
+  </section>
+
+  <section id="start" class="section section-soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">خطوة بخطوة</p>
+        <h2>ابدأ من هنا</h2>
+        <p>شرح عربي مبسّط، من أول محفظة لحد أول معاملة.</p>
+      </div>
+      <div class="start-grid">
+        <a class="start-card" href="https://big00720.github.io/base-arabic-guide" target="_blank" rel="noopener">
+          <span class="num">1</span>
+          <strong>دليل Base من الصفر</strong>
+          <span>من أول محفظة لحد أول معاملة على شبكة Base.</span>
+          <span class="go">افتح الدليل ←</span>
+        </a>
+        <a class="start-card" href="https://big00720.github.io/first-wallet" target="_blank" rel="noopener">
+          <span class="num">2</span>
+          <strong>أول محفظة</strong>
+          <span>إزاي تنشئ محفظة، تحفظ الكلمات السرية، وتضيف شبكة Base.</span>
+          <span class="go">افتح الشرح ←</span>
+        </a>
+        <a class="start-card" href="https://big00720.github.io/crypto-scam-check" target="_blank" rel="noopener">
+          <span class="num">3</span>
+          <strong>افحص قبل ما توافق</strong>
+          <span>علامات النصب الشائعة قبل ما توافق على أي معاملة أو تربط محفظتك.</span>
+          <span class="go">افحص دلوقتي ←</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">على الشبكة</p>
+        <h2>مشاريع Base اللي تهمك</h2>
+        <p>مشاريع معروفة شغالة على Base — كل لينك بيوّدي للموقع الرسمي.</p>
+      </div>
+      <div class="grid">
+        <a class="proj" href="https://uniswap.org" target="_blank" rel="noopener">
+          <span class="top"><b>Uniswap</b><span class="tag">الموقع الرسمي ↗</span></span>
+          <p>منصة تبديل عملات لامركزية، وواحدة من أشهر طرق التبديل على Base.</p>
+        </a>
+        <a class="proj" href="https://aave.com" target="_blank" rel="noopener">
+          <span class="top"><b>Aave</b><span class="tag">الموقع الرسمي ↗</span></span>
+          <p>بروتوكول إقراض واقتراض عملات على الشبكة، شغال على Base.</p>
+        </a>
+        <a class="proj" href="https://aerodrome.finance" target="_blank" rel="noopener">
+          <span class="top"><b>Aerodrome</b><span class="tag">الموقع الرسمي ↗</span></span>
+          <p>منصة تداول لامركزية مبنية على Base نفسها، وبتوفّر سيولة للشبكة.</p>
+        </a>
+        <a class="proj" href="https://zora.co" target="_blank" rel="noopener">
+          <span class="top"><b>Zora</b><span class="tag">الموقع الرسمي ↗</span></span>
+          <p>نشر وتجميع الأعمال على الشبكة والتداول فيها، على Base.</p>
+        </a>
+        <a class="proj" href="https://farcaster.xyz" target="_blank" rel="noopener">
+          <span class="top"><b>Farcaster</b><span class="tag">الموقع الرسمي ↗</span></span>
+          <p>بروتوكول تواصل اجتماعي لامركزي، وفيه تطبيقات كتير مبنية على Base.</p>
+        </a>
+        <a class="proj" href="https://wallet.coinbase.com" target="_blank" rel="noopener">
+          <span class="top"><b>Coinbase Wallet</b><span class="tag">الموقع الرسمي ↗</span></span>
+          <p>محفظة بيحتفظ فيها المستخدم بمفاتيحه بنفسه، وبتدعم شبكة Base.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="community" class="section">
+    <div class="wrap">
+      <div class="panel">
+        <div class="sec-head" style="margin-bottom:0">
+          <p class="kicker">تابعنا</p>
+          <h2>المجتمع</h2>
+          <p>الأخبار والشرح العربي بينزلوا أول بأول، وأي سؤال اسأل في أي وقت.</p>
+        </div>
+        <div class="links">
+          <a href="https://t.me/crypto_arabi007" target="_blank" rel="noopener">
+            <b>قناة تليجرام</b>
+            <span>كريبتو بالعربي | Big007</span>
+          </a>
+          <a href="https://discord.gg/cyhqzXjA9k" target="_blank" rel="noopener">
+            <b>سيرفر ديسكورد</b>
+            <span>Crypto بالعربي</span>
+          </a>
+          <a href="https://x.com/Big0072022Big" target="_blank" rel="noopener">
+            <b>حساب إكس</b>
+            <span class="ltr">@Big0072022Big</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disclaimer"><strong>محتوى تعليمي، مش نصيحة استثمارية.</strong> الصفحة مستقلة، ومش تابعة رسميًا لـ Base أو Coinbase. كل خبر هنا منشور على مدونة Base الرسمية، ومكتوب معاه تاريخ نشره ولينك مصدره.</div>
+    <p>آخر تحديث للصفحة: 25 ديسمبر 2026</p>
+  </div>
+</footer>
+
+</div>
+
+<div id="page-en" dir="ltr" lang="en" hidden>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top-en"><span class="mark">B</span>Base in Arabic</a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#news-en">News</a>
+      <a href="#start-en">Start here</a>
+      <a href="#projects-en">Projects</a>
+      <a href="#community-en">Community</a>
+    </nav>
+    <div class="tools">
+      <button class="lang-toggle" type="button" aria-label="Switch to Arabic">AR</button>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top-en">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="pip"></span>Arabic-first · Base network</span>
+          <h1>Base <span class="accent">in Arabic</span></h1>
+          <p class="lead">A page in Arabic that gathers the latest official Base news, the projects worth knowing on the network, and the steps to your first wallet and first transaction — every item with its date and a link to the source.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#start-en">Start from scratch <span class="arrow">→</span></a>
+            <a class="btn btn-ghost" href="#news-en">Latest news</a>
+          </div>
+          <div class="facts">
+            <div><b>Official sources</b>Base&rsquo;s official blog</div>
+            <div><b>Plain language</b>No jargon</div>
+            <div><b>Educational</b>Not investment advice</div>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <span class="hero-card-label"><span class="pip"></span>Latest news</span>
+          <div class="mini">
+            <a class="item" href="https://www.base.org/customers/efra" target="_blank" rel="noopener">
+              Efra supports around-the-clock markets on Base
+              <span>December 23, 2026</span>
+            </a>
+            <a class="item" href="https://www.base.org/customers/steakhouse-financial" target="_blank" rel="noopener">
+              Steakhouse Financial curates onchain lending on Base
+              <span>December 21, 2026</span>
+            </a>
+            <a class="item" href="https://www.base.org/blog/ai-security-flywheel" target="_blank" rel="noopener">
+              Base&rsquo;s AI security flywheel
+              <span>December 18, 2026</span>
+            </a>
+          </div>
+          <a class="all" href="#news-en">See all news →</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="news-en" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Latest updates</p>
+        <h2>Latest Base news</h2>
+        <p>Published on Base&rsquo;s official blog — base.org/blog</p>
+      </div>
+
+      <div class="news">
+
+        <article class="card">
+          <div class="row"><span class="chip">December 23, 2026</span></div>
+          <h3>Efra supports around-the-clock markets on Base</h3>
+          <p>Efra is a crypto market maker supporting markets that run all day on Base, including tokenized stocks. The post explains how it provides liquidity on the network.</p>
+          <div class="src"><span class="label">Source</span><a href="https://www.base.org/customers/efra" target="_blank" rel="noopener">base.org/customers/efra<span class="arrow">↗</span></a></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><span class="chip">December 21, 2026</span></div>
+          <h3>Steakhouse Financial curates onchain lending on Base</h3>
+          <p>Steakhouse Financial designs and curates stablecoin lending vaults on open protocols, and never holds the money itself. The post explains how that works on Base.</p>
+          <div class="src"><span class="label">Source</span><a href="https://www.base.org/customers/steakhouse-financial" target="_blank" rel="noopener">base.org/customers/steakhouse-financial<span class="arrow">↗</span></a></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><span class="chip">December 18, 2026</span></div>
+          <h3>Software security and AI at Base</h3>
+          <p>Base writes about how AI is changing the pace of software security, and what changes in the way code is reviewed and protected.</p>
+          <div class="src"><span class="label">Source</span><a href="https://www.base.org/blog/ai-security-flywheel" target="_blank" rel="noopener">base.org/blog/ai-security-flywheel<span class="arrow">↗</span></a></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><span class="chip">December 17, 2026</span></div>
+          <h3>A working group for post-quantum signatures</h3>
+          <p>Base is launching a post-quantum working group with 33 founding members from wallets, exchanges, DeFi protocols and infrastructure providers, to get the network ready for quantum-resistant accounts in 2027.</p>
+          <div class="src"><span class="label">Source</span><a href="https://www.base.org/blog/post-quantum-working-group" target="_blank" rel="noopener">base.org/blog/post-quantum-working-group<span class="arrow">↗</span></a></div>
+        </article>
+
+        <article class="card">
+          <div class="row"><span class="chip">December 17, 2026</span></div>
+          <h3>What shipped on Base in 2026</h3>
+          <p>Base&rsquo;s review of every upgrade from May to November, how each one made the network safer, faster or more capable, and how to start building on it.</p>
+          <div class="src"><span class="label">Source</span><a href="https://www.base.org/chain" target="_blank" rel="noopener">base.org/chain<span class="arrow">↗</span></a></div>
+        </article>
+
+      </div>
+      <a class="more" href="https://www.base.org/blog" target="_blank" rel="noopener">All Base news on the official blog <span class="arrow">↗</span></a>
+    </div>
+  </section>
+
+  <section id="start-en" class="section section-soft">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Step by step</p>
+        <h2>Start here</h2>
+        <p>Plain-language guides in Arabic, from your first wallet to your first transaction.</p>
+      </div>
+      <div class="start-grid">
+        <a class="start-card" href="https://big00720.github.io/base-arabic-guide" target="_blank" rel="noopener">
+          <span class="num">1</span>
+          <strong>Base from scratch</strong>
+          <span>From your first wallet to your first transaction on Base.</span>
+          <span class="go">Open the guide →</span>
+        </a>
+        <a class="start-card" href="https://big00720.github.io/first-wallet" target="_blank" rel="noopener">
+          <span class="num">2</span>
+          <strong>Your first wallet</strong>
+          <span>How to create a wallet, save the seed phrase, and add the Base network.</span>
+          <span class="go">Open the guide →</span>
+        </a>
+        <a class="start-card" href="https://big00720.github.io/crypto-scam-check" target="_blank" rel="noopener">
+          <span class="num">3</span>
+          <strong>Check before you approve</strong>
+          <span>Common scam signs before you approve any transaction or connect your wallet.</span>
+          <span class="go">Check now →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects-en" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">On the network</p>
+        <h2>Base projects worth knowing</h2>
+        <p>Well-known projects running on Base — every link goes to the official site.</p>
+      </div>
+      <div class="grid">
+        <a class="proj" href="https://uniswap.org" target="_blank" rel="noopener">
+          <span class="top"><b>Uniswap</b><span class="tag">Official site ↗</span></span>
+          <p>A decentralized exchange, and one of the most common ways to swap on Base.</p>
+        </a>
+        <a class="proj" href="https://aave.com" target="_blank" rel="noopener">
+          <span class="top"><b>Aave</b><span class="tag">Official site ↗</span></span>
+          <p>A lending and borrowing protocol on the network, live on Base.</p>
+        </a>
+        <a class="proj" href="https://aerodrome.finance" target="_blank" rel="noopener">
+          <span class="top"><b>Aerodrome</b><span class="tag">Official site ↗</span></span>
+          <p>A decentralized exchange built on Base itself, providing liquidity to the network.</p>
+        </a>
+        <a class="proj" href="https://zora.co" target="_blank" rel="noopener">
+          <span class="top"><b>Zora</b><span class="tag">Official site ↗</span></span>
+          <p>Publish, collect and trade onchain work, on Base.</p>
+        </a>
+        <a class="proj" href="https://farcaster.xyz" target="_blank" rel="noopener">
+          <span class="top"><b>Farcaster</b><span class="tag">Official site ↗</span></span>
+          <p>A decentralized social protocol, with many apps built on Base.</p>
+        </a>
+        <a class="proj" href="https://wallet.coinbase.com" target="_blank" rel="noopener">
+          <span class="top"><b>Coinbase Wallet</b><span class="tag">Official site ↗</span></span>
+          <p>A self-custody wallet where you hold your own keys, supporting Base.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="community-en" class="section">
+    <div class="wrap">
+      <div class="panel">
+        <div class="sec-head" style="margin-bottom:0">
+          <p class="kicker">Follow</p>
+          <h2>Community</h2>
+          <p>News and Arabic explainers land there first, and you can ask anything, any time.</p>
+        </div>
+        <div class="links">
+          <a href="https://t.me/crypto_arabi007" target="_blank" rel="noopener">
+            <b>Telegram channel</b>
+            <span>Crypto in Arabic | Big007</span>
+          </a>
+          <a href="https://discord.gg/cyhqzXjA9k" target="_blank" rel="noopener">
+            <b>Discord server</b>
+            <span>Crypto in Arabic</span>
+          </a>
+          <a href="https://x.com/Big0072022Big" target="_blank" rel="noopener">
+            <b>X account</b>
+            <span>@Big0072022Big</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disclaimer"><strong>Educational content, not investment advice.</strong> This page is independent and not officially affiliated with Base or Coinbase. Every news item here is published on Base&rsquo;s official blog, with its publish date and a link to the source.</div>
+    <p>Last updated: December 25, 2026</p>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  try{var t=localStorage.getItem('theme'); if(t) root.setAttribute('data-theme',t);}catch(e){}
+
+  document.querySelectorAll('.theme-toggle').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var cur=root.getAttribute('data-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+      var next=cur==='dark'?'light':'dark';
+      root.setAttribute('data-theme',next);
+      try{localStorage.setItem('theme',next);}catch(e){}
+    });
+  });
+
+  var ar=document.getElementById('page-ar'), en=document.getElementById('page-en');
+  var TITLE_AR='Base بالعربي — أخبار ومشاريع ودليل البداية';
+  var TITLE_EN='Base in Arabic — news, projects and a getting-started guide';
+
+  function setLang(l){
+    var isEn = l==='en';
+    root.setAttribute('data-lang',l);
+    root.setAttribute('lang',isEn?'en':'ar');
+    root.setAttribute('dir',isEn?'ltr':'rtl');
+    if(ar) ar.hidden=isEn;
+    if(en) en.hidden=!isEn;
+    document.title = isEn?TITLE_EN:TITLE_AR;
+    document.querySelectorAll('.lang-toggle').forEach(function(b){
+      b.textContent = isEn?'AR':'EN';
+      b.setAttribute('aria-label', isEn?'Switch to Arabic':'Switch to English');
+    });
+    try{localStorage.setItem('lang',l);}catch(e){}
+  }
+
+  document.querySelectorAll('.lang-toggle').forEach(function(b){
+    b.addEventListener('click',function(){ setLang(root.getAttribute('data-lang')==='en'?'ar':'en'); });
+  });
+
+  var saved=null; try{saved=localStorage.getItem('lang');}catch(e){}
+  setLang(saved==='en'?'en':'ar');
+})();
+</script>
+</body>
+</html>
